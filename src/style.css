@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f5f5f5;
+  background: #090b10;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #17212c, #090b10 55%);
+}
+
+button, input {
+  font: inherit;
+}
+
+.container {
+  width: min(100% - 32px, 480px);
+  margin: auto;
+  padding: 35px 0 60px;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.brand h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  letter-spacing: 5px;
+  color: #e8bd69;
+  margin: 0;
+}
+
+.brand p {
+  color: #9da9b7;
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin-top: 5px;
+}
+
+.panel {
+  background: rgba(22, 28, 38, .94);
+  border: 1px solid #303b49;
+  border-radius: 20px;
+  padding: 25px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 15px 40px #0005;
+}
+
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  text-align: center;
+  color: #e8bd69;
+}
+
+h3 {
+  color: #e8bd69;
+}
+
+.muted {
+  color: #a4adba;
+  text-align: center;
+  font-size: 14px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 14px 0;
+  color: white;
+  background: #0d131c;
+  border: 1px solid #3b4757;
+  border-radius: 12px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #e8bd69;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #f0cc82, #bd8d43);
+  color: #15120c;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #253344;
+  color: #f5f5f5;
+  border: 1px solid #42546a;
+}
+
+.separator {
+  text-align: center;
+  color: #8995a4;
+  font-size: 12px;
+  margin: 22px 0;
+}
+
+.room-code {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 7px;
+  color: #e8bd69;
+  padding: 20px;
+}
+
+#message {
+  text-align: center;
+  color: #e8bd69;
+  margin-top: 15px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 380px) {
+  .brand h1 {
+    font-size: 29px;
+  }
+
+  .panel {
+    padding: 20px 15px;
+  }
+}
