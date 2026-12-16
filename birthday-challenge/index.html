@@ -50,7 +50,7 @@ function poster(){
  let msg=$("wish").value.trim();
  if(msg){
    x.fillStyle="#513b37";x.font="42px sans-serif";
-   let words=msg.split(/\\s+/),lines=[],line="";
+   let words=msg.split(/\s+/),lines=[],line="";
    for(let w of words){let test=line?line+" "+w:w;if(x.measureText(test).width>820&&line){lines.push(line);line=w}else line=test}
    if(line)lines.push(line);
    lines.slice(0,4).forEach((l,i)=>x.fillText(l,540,1530+i*62));
