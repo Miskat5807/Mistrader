@@ -47,6 +47,8 @@ function cake(){ctx.clearRect(0,0,500,500);
  ctx.fillStyle="#4b2419";ctx.fillRect(-1,-43,2,7);
  if(candlesOn[i]){ctx.beginPath();ctx.moveTo(0,-45);ctx.bezierCurveTo(-13,-57,-4,-73,0,-78);ctx.bezierCurveTo(8,-68,13,-55,0,-45);ctx.fillStyle="#ffb12e";ctx.fill();ctx.beginPath();ctx.moveTo(0,-48);ctx.bezierCurveTo(-7,-57,-2,-66,0,-69);ctx.bezierCurveTo(5,-61,7,-54,0,-48);ctx.fillStyle="#fff4b5";ctx.fill()}
  else {ctx.beginPath();ctx.arc(0,-51,4,0,Math.PI*2);ctx.fillStyle="#777";ctx.fill()}
+ else {ctx.beginPath();ctx.arc(0,-51,4,0,Math.PI*2);ctx.fillStyle="#777";ctx.fill()}
+ if(windIndex===i){ctx.save();ctx.strokeStyle="#fff5df";ctx.lineWidth=3;ctx.globalAlpha=.85;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-35,-60+k*7);ctx.quadraticCurveTo(-20,-69+k*7,-8,-58+k*7);ctx.stroke()}ctx.restore()}
  ctx.restore()});
  if(path.length>1){ctx.save();ctx.beginPath();ctx.moveTo(path[0].x,path[0].y);for(let p of path.slice(1))ctx.lineTo(p.x,p.y);ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=7;ctx.strokeStyle="#35130d";ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle="#f7d5ae";ctx.stroke();ctx.restore()}
  ctx.restore()}
@@ -54,7 +56,7 @@ function pos(e){let b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*500
 function inside(p){let dx=(p.x-CX)/RX,dy=(p.y-CY)/RY;return dx*dx+dy*dy<.94}
 function knifeAt(p){let b=$("cakewrap").getBoundingClientRect(),k=$("knife");k.style.display="block";k.style.left=(p.x/500*b.width)+"px";k.style.top=(p.y/500*b.height)+"px"}
 cv.addEventListener("pointerdown",e=>{let p=pos(e);
- if(phase==="candles"){let hit=candlePts.findIndex((c,i)=>candlesOn[i]&&Math.hypot(p.x-c[0],p.y-(c[1]-60))<31);if(hit>=0){candlesOn[hit]=false;cake();$("hint").textContent="अच्छा! "+candlesOn.filter(Boolean).length+" candle बाकी हैं।";if(candlesOn.every(v=>!v)){phase="knife";$("stageHint").textContent="अब चाकू पकड़ो और केक पर swipe करके slice काटो।";$("hint").textContent="केक पर उंगली रखकर किसी भी दिशा में खींचो।";}return} $("hint").textContent="हर candle की जलती लौ पर tap करके बुझाओ।";return}
+ if(phase==="candles"){let hit=candlePts.findIndex((c,i)=>candlesOn[i]&&Math.hypot(p.x-c[0],p.y-(c[1]-60))<31);if(hit>=0){candlesOn[hit]=false;windIndex=hit;cake();setTimeout(()=>{windIndex=-1;cake()},420);$("hint").textContent="हवा से candle बुझ गई! "+candlesOn.filter(Boolean).length+" बाकी हैं।";if(candlesOn.every(v=>!v)){setTimeout(()=>{phase="knife";$("stageHint").textContent="अब चाकू पकड़ो और केक पर swipe करके slice काटो।";$("hint").textContent="चाकू को केक पर रखकर किसी भी दिशा में खींचो।"},430)}return} $("hint").textContent="हर candle की जलती लौ पर tap करके बुझाओ।";return}
  if(!inside(p)){$("hint").textContent="चाकू को केक की ऊपर वाली सतह पर रखो।";return}drawing=true;path=[p];last=p;cv.setPointerCapture(e.pointerId);knifeAt(p);cake()});
 cv.addEventListener("pointermove",e=>{let p=pos(e);if(drawing&&Math.hypot(p.x-last.x,p.y-last.y)>1){path.push(p);last=p;cake()}if(drawing)knifeAt(p)});
 cv.addEventListener("pointerup",()=>{if(!drawing)return;drawing=false;$("knife").style.display="none";let m=measurePiece();if(!m){$("hint").textContent="थोड़ी लंबी swipe करो ताकि चाकू slice बना सके।";return}
