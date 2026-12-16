@@ -53,36 +53,30 @@ $("start").onclick=()=>{player=$("name").value.trim()||"Friend";$("plateScene").
 function drawPlate(x,w,h,amount,clear=true){if(clear)x.clearRect(0,0,w,h);x.save();x.translate(w/2,h/2);x.beginPath();x.ellipse(0,43,190,38,0,0,Math.PI*2);x.fillStyle="#d7c7b7";x.fill();x.strokeStyle="#fff0df";x.lineWidth=5;x.stroke();x.beginPath();x.ellipse(0,36,180,34,0,0,Math.PI*2);x.fillStyle="#fffaf1";x.fill();x.strokeStyle="#c9b7a5";x.lineWidth=3;x.stroke();let s=0.72+amount*1.4;x.save();x.translate(0,10);x.scale(s,s);x.beginPath();x.moveTo(-72,18);x.lineTo(70,18);x.lineTo(0,-57);x.closePath();let side=x.createLinearGradient(-70,0,70,0);side.addColorStop(0,"#572015");side.addColorStop(.5,"#a94d2c");side.addColorStop(1,"#542015");x.fillStyle=side;x.fill();x.beginPath();x.moveTo(-72,18);x.lineTo(0,-57);x.lineTo(70,18);x.closePath();x.fillStyle="#7d321d";x.fill();x.beginPath();x.ellipse(0,-57,70,19,0,0,Math.PI*2);let top=x.createLinearGradient(0,-75,0,-38);top.addColorStop(0,"#b9663d");top.addColorStop(1,"#602313");x.fillStyle=top;x.fill();x.strokeStyle="#e3a078";x.lineWidth=3;x.stroke();for(let i=0;i<12;i++){let a=i*2.4,r=12+(i%4)*9;x.fillStyle=["#ffd83d","#ff4d7b","#38d4c2","#fff0d2"][i%4];x.fillRect(Math.cos(a)*r-2,-57+Math.sin(a)*r*.25-2,6,3)}x.restore();x.restore()}
 function poster(){
  let c=document.createElement("canvas");c.width=1080;c.height=1920;let x=c.getContext("2d");
- let bg=x.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,"#4a202a");bg.addColorStop(.5,"#713440");bg.addColorStop(1,"#351923");x.fillStyle=bg;x.fillRect(0,0,1080,1920);
- function rose(cx,cy,r,color,turn=0){x.save();x.translate(cx,cy);x.rotate(turn);x.shadowColor="#16070b88";x.shadowBlur=12;x.shadowOffsetY=5;for(let k=0;k<11;k++){let a=k*Math.PI*2/11,rr=r*.38;x.save();x.rotate(a);x.translate(0,-rr);let g=x.createRadialGradient(-r*.12,-r*.2,2,0,0,r*.72);g.addColorStop(0,"#f4a2a0");g.addColorStop(.55,color);g.addColorStop(1,"#541b2b");x.fillStyle=g;x.beginPath();x.ellipse(0,0,r*.38,r*.62,0,0,Math.PI*2);x.fill();x.restore()}let g=x.createRadialGradient(-r*.15,-r*.15,1,0,0,r*.4);g.addColorStop(0,"#f5b1a0");g.addColorStop(.45,color);g.addColorStop(1,"#501626");x.fillStyle=g;x.beginPath();x.arc(0,0,r*.36,0,Math.PI*2);x.fill();x.strokeStyle="#71815a";x.lineWidth=5;x.beginPath();x.moveTo(r*.35,r*.3);x.quadraticCurveTo(r*.9,r*.9,r*1.3,r*1.1);x.stroke();x.fillStyle="#78865b";x.beginPath();x.ellipse(r*.82,r*.78,r*.42,r*.16,.6,0,Math.PI*2);x.fill();x.restore()}
- for(let y=95;y<1900;y+=300){rose(58,y,47,"#b83f59",-.3);rose(1022,y+110,49,"#d16b73",.3)}
- rose(150,65,48,"#c34a60");rose(930,65,48,"#d16b73");rose(150,1850,50,"#d16b73");rose(930,1850,50,"#b83f59");
- // Centered sheet of warm paper
- x.save();x.shadowColor="#12070a99";x.shadowBlur=38;x.shadowOffsetY=18;x.fillStyle="#fff8eb";x.beginPath();x.roundRect(112,105,856,1710,18);x.fill();x.restore();
- let paper=x.createLinearGradient(112,105,968,1815);paper.addColorStop(0,"#fffdf5");paper.addColorStop(.55,"#f8eddf");paper.addColorStop(1,"#f1dfd1");x.fillStyle=paper;x.beginPath();x.roundRect(112,105,856,1710,18);x.fill();
- x.strokeStyle="#cba98c";x.lineWidth=3;x.strokeRect(137,130,806,1660);x.strokeStyle="#e0c8ae";x.lineWidth=2;x.strokeRect(151,144,778,1632);
- for(let i=0;i<1900;i++){x.fillStyle=i%2?"#8d684008":"#ffffff22";x.fillRect(160+Math.random()*760,155+Math.random()*1620,2,2)}
- function smallFlower(cx,cy,scale,color){x.save();x.translate(cx,cy);x.scale(scale,scale);for(let q=0;q<6;q++){let a=q*Math.PI/3;x.fillStyle=color;x.beginPath();x.ellipse(Math.cos(a)*24,Math.sin(a)*24,15,25,a,0,Math.PI*2);x.fill()}x.fillStyle="#d7ad70";x.beginPath();x.arc(0,0,9,0,7);x.fill();x.restore()}
- smallFlower(205,230,.8,"#c66d78");smallFlower(875,230,.8,"#d99a91");smallFlower(205,1685,.8,"#d99a91");smallFlower(875,1685,.8,"#c66d78");
- function ribbon(px,py,flip){x.save();x.translate(px,py);x.scale(flip,1);let g=x.createLinearGradient(0,0,180,100);g.addColorStop(0,"#5b101c");g.addColorStop(.5,"#a82435");g.addColorStop(1,"#6f1220");x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(65,5,95,55,160,78);x.lineTo(190,115);x.bezierCurveTo(105,100,55,58,0,0);x.fill();x.restore()}
- ribbon(825,130,1);ribbon(255,1745,-1);x.textAlign="center";
- x.fillStyle="#9b3540";x.font="600 32px Georgia";x.fillText("A LITTLE BIRTHDAY SURPRISE",540,260);
- x.fillStyle="#38211f";x.font="italic 108px Georgia";x.fillText("Happy Birthday",540,430);
- x.fillStyle="#8d2432";x.font="italic bold 112px Georgia";x.fillText("Miskat ♡",540,565);
- x.strokeStyle="#9a2b37";x.lineWidth=7;x.lineCap="round";x.beginPath();x.moveTo(350,610);x.quadraticCurveTo(540,650,735,600);x.stroke();
- x.fillStyle="#8b2430";x.font="italic 54px Georgia";x.fillText("From",540,740);
- x.fillStyle="#54252b";x.font="italic bold 82px Georgia";x.fillText(player.slice(0,22),540,845);
- x.save();x.shadowColor="#71413b22";x.shadowBlur=25;x.shadowOffsetY=10;x.fillStyle="#fffaf1";x.beginPath();x.roundRect(190,930,700,255,28);x.fill();x.restore();
- x.strokeStyle="#d6b98e";x.lineWidth=3;x.beginPath();x.roundRect(190,930,700,255,28);x.stroke();
- x.fillStyle="#9b3540";x.font="bold 52px Georgia";x.fillText("MY SCORE",540,1025);
- x.fillStyle="#6b2029";x.font="bold 108px Georgia";x.fillText(String(catchFinalScore),540,1135);
- x.fillStyle="#a87854";x.font="28px Georgia";x.fillText("POINTS  ✦  CATCH THE CAKE",540,1165);
- x.fillStyle="#fffaf1";x.strokeStyle="#c9a879";x.lineWidth=3;x.beginPath();x.roundRect(165,1250,750,330,26);x.fill();x.stroke();
- x.fillStyle="#9b3540";x.font="italic 45px Georgia";x.fillText("A little note for Miskat",540,1330);
+ let bg=x.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,"#21090b");bg.addColorStop(.48,"#4b1118");bg.addColorStop(1,"#1a080a");x.fillStyle=bg;x.fillRect(0,0,1080,1920);
+ function rose(cx,cy,r,color,turn=0){x.save();x.translate(cx,cy);x.rotate(turn);x.shadowColor="#09030499";x.shadowBlur=18;x.shadowOffsetY=8;for(let k=0;k<12;k++){let a=k*Math.PI*2/12;x.save();x.rotate(a);x.translate(0,-r*.32);let g=x.createRadialGradient(-r*.12,-r*.2,2,0,0,r*.72);g.addColorStop(0,"#ffd0c0");g.addColorStop(.48,color);g.addColorStop(1,"#651321");x.fillStyle=g;x.beginPath();x.ellipse(0,0,r*.36,r*.62,0,0,Math.PI*2);x.fill();x.restore()}let g=x.createRadialGradient(-r*.15,-r*.15,1,0,0,r*.4);g.addColorStop(0,"#ffd8c2");g.addColorStop(.45,color);g.addColorStop(1,"#5a101e");x.fillStyle=g;x.beginPath();x.arc(0,0,r*.34,0,Math.PI*2);x.fill();x.restore()}
+ function leaf(px,py,ang){x.save();x.translate(px,py);x.rotate(ang);x.fillStyle="#53663d";x.beginPath();x.ellipse(0,0,35,13,-.35,0,Math.PI*2);x.fill();x.restore()}
+ for(let y=110;y<1900;y+=340){rose(48,y,54,"#c62e45",-.3);rose(1030,y+130,58,"#d64b59",.3);leaf(105,y+38,.4);leaf(970,y+170,-.5)}
+ rose(145,70,58,"#c52e45");rose(935,72,60,"#d94a58");rose(145,1840,62,"#d94a58");rose(935,1840,62,"#c52e45");
+ x.save();x.shadowColor="#000000aa";x.shadowBlur=42;x.shadowOffsetY=18;x.fillStyle="#f8e7c9";x.beginPath();x.roundRect(88,92,904,1736,34);x.fill();x.restore();
+ let paper=x.createLinearGradient(90,95,990,1825);paper.addColorStop(0,"#fff8e9");paper.addColorStop(.48,"#ffefd7");paper.addColorStop(1,"#f5dfbd");x.fillStyle=paper;x.beginPath();x.roundRect(88,92,904,1736,34);x.fill();
+ x.strokeStyle="#c58e55";x.lineWidth=5;x.beginPath();x.roundRect(108,112,864,1696,26);x.stroke();x.strokeStyle="#e0bd8c";x.lineWidth=2;x.beginPath();x.roundRect(124,128,832,1664,20);x.stroke();
+ for(let i=0;i<1100;i++){x.fillStyle=i%2?"#9c70400a":"#ffffff30";x.fillRect(145+Math.random()*790,150+Math.random()*1620,2,2)}
+ function flower(cx,cy,scale,color){x.save();x.translate(cx,cy);x.scale(scale,scale);for(let q=0;q<6;q++){let a=q*Math.PI/3;x.fillStyle=color;x.beginPath();x.ellipse(Math.cos(a)*20,Math.sin(a)*20,11,19,a,0,Math.PI*2);x.fill()}x.fillStyle="#d7a64f";x.beginPath();x.arc(0,0,7,0,Math.PI*2);x.fill();x.restore()}
+ flower(190,205,.9,"#d98786");flower(890,205,.9,"#d98786");flower(190,1715,.9,"#d98786");flower(890,1715,.9,"#d98786");
+ x.textAlign="center";x.fillStyle="#8a2832";x.font="600 34px Georgia";x.fillText("A LITTLE BIRTHDAY SURPRISE",540,255);
+ x.fillStyle="#24120f";x.font="italic 112px Georgia";x.fillText("Happy Birthday",540,430);
+ x.fillStyle="#9b1f2e";x.font="italic bold 116px Georgia";x.fillText("Miskat ♡",540,565);
+ x.strokeStyle="#a72d38";x.lineWidth=7;x.lineCap="round";x.beginPath();x.moveTo(330,610);x.quadraticCurveTo(540,660,750,610);x.stroke();
+ let rg=x.createLinearGradient(260,0,820,0);rg.addColorStop(0,"#68101c");rg.addColorStop(.5,"#a92232");rg.addColorStop(1,"#68101c");x.fillStyle=rg;x.beginPath();x.moveTo(245,690);x.lineTo(835,690);x.lineTo(800,760);x.lineTo(835,830);x.lineTo(245,830);x.lineTo(280,760);x.closePath();x.fill();
+ x.fillStyle="#fff3df";x.font="italic 58px Georgia";x.fillText("From",540,738);x.font="bold 76px Georgia";x.fillText(player.slice(0,22),540,810);
+ x.save();x.shadowColor="#7b3e2028";x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle="#fffaf0";x.beginPath();x.roundRect(190,890,700,270,28);x.fill();x.restore();
+ x.strokeStyle="#bd8a4c";x.lineWidth=5;x.beginPath();x.roundRect(190,890,700,270,28);x.stroke();x.strokeStyle="#e0bd8c";x.lineWidth=2;x.beginPath();x.roundRect(205,905,670,240,20);x.stroke();
+ x.fillStyle="#24120f";x.font="bold 58px Georgia";x.fillText("MY SCORE",540,985);x.fillStyle="#971f2e";x.font="bold 142px Georgia";x.fillText(String(catchFinalScore),540,1120);x.fillStyle="#7b5038";x.font="30px Georgia";x.fillText("POINTS  ✦  CATCH THE CAKE",540,1145);
+ x.fillStyle="#fff9ed";x.strokeStyle="#d4b17e";x.lineWidth=3;x.beginPath();x.roundRect(160,1210,760,365,26);x.fill();x.stroke();x.fillStyle="#8b2834";x.font="italic 48px Georgia";x.fillText("A little note for Miskat",540,1290);
  const msg=$("wish").value.trim();
- if(msg){x.fillStyle="#38211f";x.font="40px sans-serif";let words=msg.split(/\s+/),lines=[],line="";for(let w of words){let test=line?line+" "+w:w;if(x.measureText(test).width>650&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);lines.slice(0,4).forEach((l,i)=>x.fillText(l,540,1410+i*55))}
- x.fillStyle="#7d2633";x.font="bold 46px Georgia";x.fillText("With love ♡",540,1690);
- x.fillStyle="#5e1724";x.font="bold 45px sans-serif";x.fillText("◎  @_mistrader58",540,1760);
+ if(msg){x.fillStyle="#160f0d";let words=msg.split(/\s+/),lines=[],line="";let fs=42;x.font=fs+"px sans-serif";for(let w of words){let test=line?line+" "+w:w;if(x.measureText(test).width>670&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);let shown=lines.slice(0,4);shown.forEach((l,i)=>x.fillText(l,540,1375+i*58))}
+ x.fillStyle="#7d2633";x.font="bold 52px Georgia";x.fillText("With love ♡",540,1680);x.fillStyle="#21100f";x.font="bold 48px sans-serif";x.fillText("◎  @_mistrader58",540,1750);
  return c
 }
 async function renderPoster(){let p=poster(),v=$("posterPreview").getContext("2d");v.clearRect(0,0,540,960);v.drawImage(p,0,0,540,960)}
