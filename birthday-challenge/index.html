@@ -20,7 +20,40 @@ cv.addEventListener("pointermove",e=>{if(!drag)return;let p=pos(e);if(Math.hypot
 cv.addEventListener("pointerup",()=>{if(!drag)return;drag=false;$("knife").style.display="none";if(cutPath.length<8){$("hint").textContent="थोड़ी लंबी लाइन खींचकर केक काटो।";return}phase="done";sliceSize=0.12+Math.random()*0.23;drawCake();drawPlate($("plateCanvas").getContext("2d"),500,140,sliceSize);$("plateScene").style.display="block";$("hint").textContent="वाह! तुम्हारा केक कट गया 🎂";setTimeout(()=>show("message"),1100)});
 $("start").onclick=()=>{player=$("name").value.trim()||"Friend";$("plateScene").style.display="none";candles=[true,true,true,true,true,true];phase="candles";cutPath=[];show("game");drawCake()};
 function drawPlate(x,w,h,amount,clear=true){if(clear)x.clearRect(0,0,w,h);x.save();x.translate(w/2,h/2);x.beginPath();x.ellipse(0,43,190,38,0,0,Math.PI*2);x.fillStyle="#d7c7b7";x.fill();x.strokeStyle="#fff0df";x.lineWidth=5;x.stroke();x.beginPath();x.ellipse(0,36,180,34,0,0,Math.PI*2);x.fillStyle="#fffaf1";x.fill();x.strokeStyle="#c9b7a5";x.lineWidth=3;x.stroke();let s=0.72+amount*1.4;x.save();x.translate(0,10);x.scale(s,s);x.beginPath();x.moveTo(-72,18);x.lineTo(70,18);x.lineTo(0,-57);x.closePath();let side=x.createLinearGradient(-70,0,70,0);side.addColorStop(0,"#572015");side.addColorStop(.5,"#a94d2c");side.addColorStop(1,"#542015");x.fillStyle=side;x.fill();x.beginPath();x.moveTo(-72,18);x.lineTo(0,-57);x.lineTo(70,18);x.closePath();x.fillStyle="#7d321d";x.fill();x.beginPath();x.ellipse(0,-57,70,19,0,0,Math.PI*2);let top=x.createLinearGradient(0,-75,0,-38);top.addColorStop(0,"#b9663d");top.addColorStop(1,"#602313");x.fillStyle=top;x.fill();x.strokeStyle="#e3a078";x.lineWidth=3;x.stroke();for(let i=0;i<12;i++){let a=i*2.4,r=12+(i%4)*9;x.fillStyle=["#ffd83d","#ff4d7b","#38d4c2","#fff0d2"][i%4];x.fillRect(Math.cos(a)*r-2,-57+Math.sin(a)*r*.25-2,6,3)}x.restore();x.restore()}
-function poster(){let c=document.createElement("canvas");c.width=1080;c.height=1920;let x=c.getContext("2d"),g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,"#59344f");g.addColorStop(.55,"#24172e");g.addColorStop(1,"#100b18");x.fillStyle=g;x.fillRect(0,0,1080,1920);x.strokeStyle="#f5cf78";x.lineWidth=5;x.strokeRect(48,48,984,1824);x.textAlign="center";x.fillStyle="#f5cf78";x.font="32px sans-serif";x.fillText("✦  A BIRTHDAY CELEBRATION  ✦",540,170);x.fillStyle="#fff2df";x.font="82px Georgia";x.fillText("A SLICE FOR YOU",540,310);x.fillStyle="#f5cf78";x.font="bold 104px Georgia";x.fillText(player,540,480);x.fillStyle="#fff2df";x.font="bold 54px sans-serif";x.fillText("तुमने अपना केक खा लिया ❤️",540,650);drawPlate(x,1080,1920,sliceSize,false);let msg=$("wish").value.trim();if(msg){x.fillStyle="#f5cf78";x.font="bold 42px sans-serif";x.fillText("तुम्हारी तरफ से एक खास विश",540,1330);x.fillStyle="#fff2df";x.font="40px sans-serif";let words=msg.split(/\s+/),lines=[],line="";for(let w of words){let test=line?line+" "+w:w;if(x.measureText(test).width>850&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);lines.slice(0,4).forEach((l,i)=>x.fillText(l,540,1400+i*58))}x.fillStyle="#f5cf78";x.font="bold 40px sans-serif";x.fillText("@_mistrader58",540,1770);return c}
+function poster(){
+ let c=document.createElement("canvas");c.width=1080;c.height=1920;
+ let x=c.getContext("2d"),g=x.createLinearGradient(0,0,1080,1920);
+ g.addColorStop(0,"#44243f");g.addColorStop(.48,"#241629");g.addColorStop(1,"#100d18");
+ x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ // soft decorative glow and elegant double frame
+ let glow=x.createRadialGradient(540,760,30,540,760,760);
+ glow.addColorStop(0,"#8c526033");glow.addColorStop(1,"#8c526000");x.fillStyle=glow;x.fillRect(0,0,1080,1920);
+ x.strokeStyle="#dcb96f";x.lineWidth=3;x.strokeRect(42,42,996,1836);
+ x.strokeStyle="#dcb96f66";x.lineWidth=1.5;x.strokeRect(62,62,956,1836-40);
+ x.textAlign="center";x.textBaseline="alphabetic";
+ x.fillStyle="#e8c987";x.font="600 38px sans-serif";x.fillText("HAPPY BIRTHDAY",540,190);
+ x.fillStyle="#fff5e8";x.font="italic 112px Georgia";x.fillText("Miskat",540,330);
+ x.fillStyle="#d9b779";x.font="30px sans-serif";x.fillText("WITH LOVE, FROM",540,430);
+ x.fillStyle="#fff5e8";x.font="bold 58px sans-serif";
+ let from=player.length>20?player.slice(0,20):player;x.fillText(from,540,510);
+ // subtle separator
+ x.strokeStyle="#dcb96f99";x.lineWidth=2;x.beginPath();x.moveTo(300,570);x.lineTo(780,570);x.stroke();
+ // cake and plate placed as the central gift
+ x.save();x.translate(0,-225);drawPlate(x,1080,1920,sliceSize,false);x.restore();
+ x.fillStyle="#f6e8d4";x.font="bold 42px sans-serif";
+ x.fillText("ये केक का स्लाइस मेरी तरफ से आपके लिए ❤️",540,1160);
+ x.strokeStyle="#dcb96f77";x.beginPath();x.moveTo(250,1225);x.lineTo(830,1225);x.stroke();
+ let msg=$("wish").value.trim();
+ if(msg){
+   x.fillStyle="#fff5e8";x.font="42px sans-serif";
+   let words=msg.split(/\\s+/),lines=[],line="";
+   for(let w of words){let test=line?line+" "+w:w;if(x.measureText(test).width>820&&line){lines.push(line);line=w}else line=test}
+   if(line)lines.push(line);
+   let shown=lines.slice(0,5);shown.forEach((l,i)=>x.fillText(l,540,1320+i*66));
+ }
+ x.fillStyle="#e8c987";x.font="bold 42px sans-serif";x.fillText("@_mistrader58",540,1770);
+ return c
+}
 function renderPoster(){let p=poster(),v=$("posterPreview").getContext("2d");v.clearRect(0,0,540,960);v.drawImage(p,0,0,540,960)}
 $("makePoster").onclick=()=>{renderPoster();show("result")};
 function saveBlob(b){let a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download="mistrader-birthday-wishes.png";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
