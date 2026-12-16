@@ -47,7 +47,6 @@ function cake(){ctx.clearRect(0,0,500,500);
  ctx.fillStyle="#4b2419";ctx.fillRect(-1,-43,2,7);
  if(candlesOn[i]){ctx.beginPath();ctx.moveTo(0,-45);ctx.bezierCurveTo(-13,-57,-4,-73,0,-78);ctx.bezierCurveTo(8,-68,13,-55,0,-45);ctx.fillStyle="#ffb12e";ctx.fill();ctx.beginPath();ctx.moveTo(0,-48);ctx.bezierCurveTo(-7,-57,-2,-66,0,-69);ctx.bezierCurveTo(5,-61,7,-54,0,-48);ctx.fillStyle="#fff4b5";ctx.fill()}
  else {ctx.beginPath();ctx.arc(0,-51,4,0,Math.PI*2);ctx.fillStyle="#777";ctx.fill()}
- else {ctx.beginPath();ctx.arc(0,-51,4,0,Math.PI*2);ctx.fillStyle="#777";ctx.fill()}
  if(windIndex===i){ctx.save();ctx.strokeStyle="#fff5df";ctx.lineWidth=3;ctx.globalAlpha=.85;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-35,-60+k*7);ctx.quadraticCurveTo(-20,-69+k*7,-8,-58+k*7);ctx.stroke()}ctx.restore()}
  ctx.restore()});
  if(path.length>1){ctx.save();ctx.beginPath();ctx.moveTo(path[0].x,path[0].y);for(let p of path.slice(1))ctx.lineTo(p.x,p.y);ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=7;ctx.strokeStyle="#35130d";ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle="#f7d5ae";ctx.stroke();ctx.restore()}
