@@ -79,8 +79,13 @@ function poster(){
    x.save();x.shadowColor="#53352c33";x.shadowBlur=28;x.shadowOffsetY=16;
    x.drawImage(cakePhoto,(1080-iw)/2,750+(620-ih)/2,iw,ih);x.restore();
  }
- x.fillStyle="#fff3dc";x.fillRect(140,1390,800,120);x.strokeStyle="#d9bd92";x.lineWidth=2;x.strokeRect(140,1390,800,120);
- x.fillStyle="#6e252d";x.font="bold 43px sans-serif";x.fillText("ये केक का स्लाइस मेरी तरफ से",540,1440);x.fillText("आपके लिए ❤️",540,1495);
+ // elegant handmade note for the cake gift
+ x.save();x.shadowColor="#6b403022";x.shadowBlur=22;x.shadowOffsetY=8;
+ x.fillStyle="#fff8e9";x.beginPath();x.roundRect(125,1370,830,150,22);x.fill();x.restore();
+ x.strokeStyle="#d8b98d";x.lineWidth=2;x.beginPath();x.roundRect(125,1370,830,150,22);x.stroke();
+ x.fillStyle="#8f2636";x.font="600 43px Georgia,serif";x.fillText("ये केक का SLICE",540,1428);
+ x.fillStyle="#5b302c";x.font="bold 38px sans-serif";x.fillText("मेरी तरफ से (Miskat)",540,1477);
+ x.fillStyle="#8f2636";x.font="600 36px sans-serif";x.fillText("आपके लिए  ♡",540,1518);
  // message on a clean quote card
  x.fillStyle="#fffaf1";x.strokeStyle="#c9a879";x.lineWidth=3;x.beginPath();x.roundRect(150,1550,780,190,24);x.fill();x.stroke();
  let msg=$("wish").value.trim();
